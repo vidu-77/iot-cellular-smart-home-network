@@ -1,0 +1,99 @@
+Router#show running-con
+Router#show running-config
+Building configuration...
+
+Current configuration : 1082 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+!
+!
+!
+ip dhcp excluded-address 209.165.201.225 209.165.201.229
+ip dhcp excluded-address 209.165.200.225 209.165.200.229
+!
+ip dhcp pool CELL
+ network 209.165.201.224 255.255.255.224
+ default-router 209.165.201.225
+ dns-server 10.0.0.254
+ip dhcp pool WAN
+ network 209.165.200.224 255.255.255.224
+ default-router 209.165.200.225
+ dns-server 10.0.0.254
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX15245K4M-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.0.0.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 209.165.200.225 255.255.255.224
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ ip address 209.165.201.225 255.255.255.224
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
+
+
+Router#
