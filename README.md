@@ -84,13 +84,13 @@ The cable modem, switch, Cloud-PT and cell tower need no IP address in this desi
 
 ### 2. Home devices connect to the IoT server
 
-```mermaid
+
 flowchart LR
     A[IoT device<br>192.168.25.x] --> B[Home gateway<br>NAT to 209.165.200.230]
     B --> C[Cable modem and Cloud]
     C --> D[ISP router]
     D --> E[IoT server<br>10.0.0.253]
-```
+
 
 The gateway uses NAT, so all home traffic leaves with its WAN address, `209.165.200.230`.
 
